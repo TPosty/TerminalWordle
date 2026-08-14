@@ -17,7 +17,7 @@ std::vector<char> getRandomWord() {
     std::string line;
     std::vector<std::string> wordList;
     // Going to need to fix the path at some point...
-    std::ifstream wordListFile("/Users/owner/c++/TerminalWordle/wordlist.txt");
+    std::ifstream wordListFile("/home/owner/c++/TerminalWordle/wordlist.txt");
 
 
     if (!wordListFile.is_open()) {
@@ -75,15 +75,22 @@ int main() {
     while (isPlaying) {
         std::string guess {userGuess()};
         attemptNumber++;
+        std::vector<std::string> guessDeconstructed{};
 
-        for (int i = 0; i < secretWord.size(); ++i) { // [a, e, i, o, u]
-            std::cout << secretWord[i] << std::endl;
-            for (int j = 0; j < guess.size(); j++) {
-                if (guess[j] == secretWord[i]) {
-                    // LEFT OFF HERE FOR THE NIGHT :)
+
+
+        for (int i = 0; i < guess.size(); ++i) { // Looping through whatever the user guessed
+            auto it = std::find(secretWordSplit.begin(), secretWordSplit.end(), guess[i]);
+
+            if (it != secretWordSplit.end()) {
+                char matchedLetter = *it;
+
+                if (matchedLetter) {
+
                 }
             }
         }
+
 
 
     }
