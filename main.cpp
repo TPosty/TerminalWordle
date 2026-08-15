@@ -3,6 +3,7 @@
 #include <fstream>
 #include <vector>
 #include <random>
+#include "console.h"
 
 int generateRandomNumber(std::vector<std::string> wordList) {
     std::random_device device;
@@ -13,11 +14,11 @@ int generateRandomNumber(std::vector<std::string> wordList) {
     return randomNumber;
 }
 
-std::vector<char> getRandomWord() {
+std::string getRandomWord() {
     std::string line;
     std::vector<std::string> wordList;
     // Going to need to fix the path at some point...
-    std::ifstream wordListFile("/Users/owner/c++/TerminalWordle/wordlist.txt");
+    std::ifstream wordListFile("/home/owner/c++/TerminalWordle/wordlist.txt");
 
 
     if (!wordListFile.is_open()) {
@@ -30,16 +31,12 @@ std::vector<char> getRandomWord() {
     }
 
     wordListFile.close();
-
     // Get the secretWord that the user will have to try to guess
     std::string secretWord = wordList[generateRandomNumber(wordList)];
-    std::vector<char> secretWordSplit;
 
-    for (int i = 0; i < secretWord.size(); ++i) {
-        secretWordSplit.push_back(secretWord[i]);
-    }
+    std::cout << "Secret word: " << secretWord << std::endl;
 
-    return secretWordSplit;
+    return secretWord;
 
 }
 
@@ -58,12 +55,13 @@ std::string userGuess() {
 }
 
 int main() {
-    // std::vector<char> secretWord {getRandomWord()};
+    std::string secretWord {getRandomWord()};
 
-    std::string secretWord = "antsy";
+    // std::string secretWord = "antsy";
     std::vector<char> secretWordSplit;
     // PreviousGuessList for storing the previous guesses
     std::vector<std::string> previousGuessList;
+    std::string joinedGuessString;
 
     for (int i = 0; i < secretWord.size(); ++i) {
         secretWordSplit.push_back(secretWord[i]);
@@ -105,9 +103,6 @@ int main() {
             }
         }
 
-        // str for the joined string
-        std::string joinedGuessString;
-
         // Take each part of the formatted string (in the vector) and add it to the joinedGuessString
         for (auto part : guessFormatted) {
             joinedGuessString += part;
@@ -119,13 +114,7 @@ int main() {
         // Clear the formatted list
         guessFormatted.clear();
 
-        std::cout << "Guess list length: " << previousGuessList.size() << std::endl;
-
-
-        std::cout << "Previous Guesses" << std::endl;
-        for (std::string guess : previousGuessList) {
-            std::cout << guess << std::endl;
-        }
+        printBoard(previousGuessList.size(), previousGuessList);
     }
 
     return 0;

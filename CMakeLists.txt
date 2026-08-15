@@ -4,4 +4,6 @@ project(TerminalWordle)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(TerminalWordle main.cpp
-        wordlist.txt)
+        wordlist.txt
+        console.cpp
+        console.h)
