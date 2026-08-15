@@ -62,6 +62,8 @@ int main() {
 
     std::string secretWord = "antsy";
     std::vector<char> secretWordSplit;
+    // PreviousGuessList for storing the previous guesses
+    std::vector<std::string> previousGuessList;
 
     for (int i = 0; i < secretWord.size(); ++i) {
         secretWordSplit.push_back(secretWord[i]);
@@ -79,9 +81,6 @@ int main() {
         std::vector<std::string> guessDeconstructed{};
 
         std::vector<std::string> guessFormatted;
-
-
-
 
         for (int i = 0; i < guess.size(); ++i) {
             // For each letter in guess, we want to check:
@@ -113,10 +112,6 @@ int main() {
         for (auto part : guessFormatted) {
             joinedGuessString += part;
         }
-
-
-        // PreviousGuessList for storing the previous guesses
-        std::vector<std::string> previousGuessList;
 
         // Push the joinedGuessString (formatted previous guess) to the previousGuessList
         previousGuessList.push_back(joinedGuessString);
