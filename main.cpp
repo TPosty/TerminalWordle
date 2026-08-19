@@ -81,9 +81,6 @@ int main() {
         std::vector<std::string> guessFormatted;
 
         for (int i = 0; i < guess.size(); ++i) {
-            // For each letter in guess, we want to check:
-            // Is the letter in the word at all?
-                // If it is in the word,
             auto it = std::find(secretWordSplit.begin(), secretWordSplit.end(), guess[i]);
 
             if (it != secretWordSplit.end()) {
@@ -113,6 +110,7 @@ int main() {
 
         // Clear the formatted list
         guessFormatted.clear();
+        joinedGuessString.clear();
 
         printBoard(previousGuessList.size(), previousGuessList);
     }
